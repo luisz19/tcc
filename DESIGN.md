@@ -1,8 +1,8 @@
-# Aperture Operations
+# TCC
 
 ## Brand & Style
 
-Aperture Operations is a high-end minimal design system for the high-velocity, visual-centric world of photography operations. The interface prioritizes the photographer's work through a reductive UI that stays out of the way until needed.
+ a high-end minimal design system for the high-velocity, visual-centric world of photography operations. The interface prioritizes the photographer's work through a reductive UI that stays out of the way until needed.
 
 The visual direction is **Modern Minimalism** with a focus on functional clarity. It follows a gallery-inspired approach with wide margins, generous whitespace, and precise typography. The aesthetic is professional and airy, avoiding decorative flourishes so that photographic previews and operational status remain the focal points. The intended emotional response is calm control and systematic precision.
 

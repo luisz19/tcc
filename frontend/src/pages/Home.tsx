@@ -15,7 +15,6 @@ function Home() {
 				</div>
 			</header>
 			<section className="mx-auto w-full max-w-2xl px-5 pb-10 pt-8 sm:px-8">
-				<p className="mb-1 text-xs font-bold uppercase tracking-label text-primary">Aperture Operations</p>
 				<h2 className="text-2xl font-semibold leading-8">Olá, {user?.name?.split(' ')[0] ?? 'bem-vindo'}.</h2>
 				<p className="mt-2 text-sm leading-6 text-on-surface-variant">Acompanhe seu trabalho e mantenha tudo organizado.</p>
 
