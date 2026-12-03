@@ -1,14 +1,13 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isAxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
   IdCard,
-  Pencil,
   Save,
   Trash2,
-  User,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { getProfile, updateProfile, deleteProfile } from "@/api/auth";
@@ -33,6 +32,19 @@ function getInitials(name?: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+function extractApiErrorMessage(error: unknown, fallback: string): string {
+  if (isAxiosError<{ message?: string | string[] }>(error)) {
+    const serverMessage = error.response?.data?.message;
+    if (Array.isArray(serverMessage)) {
+      return serverMessage.join(", ");
+    }
+    if (typeof serverMessage === "string" && serverMessage.trim()) {
+      return serverMessage;
+    }
+  }
+  return error instanceof Error ? error.message : fallback;
+}
+
 function Profile() {
   const navigate = useNavigate();
   const { user, logout, updateUserData } = useAuth();
@@ -47,20 +59,30 @@ function Profile() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [deleteErrorMessage, setDeleteErrorMessage] = useState<string | null>(null);
 
+  const hasEditedRef = useRef(false);
+  const successTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     let isMounted = true;
 
     getProfile()
       .then((profile) => {
         if (!isMounted) return;
-        setName(profile.name);
-        setEmail(profile.email);
+        if (!hasEditedRef.current) {
+          setName(profile.name);
+          setEmail(profile.email);
+        }
         updateUserData?.(profile);
       })
       .catch((error: unknown) => {
         if (!isMounted) return;
-        const msg = error instanceof Error ? error.message : "Erro ao carregar dados do perfil.";
-        setErrorMessage(msg);
+        if (isAxiosError(error) && error.response?.status === 401) {
+          logout();
+          return;
+        }
+        setErrorMessage(
+          extractApiErrorMessage(error, "Erro ao carregar dados do perfil.")
+        );
       })
       .finally(() => {
         if (isMounted) setIsLoading(false);
@@ -68,12 +90,15 @@ function Profile() {
 
     return () => {
       isMounted = false;
+      if (successTimeoutRef.current) {
+        clearTimeout(successTimeoutRef.current);
+      }
     };
-  }, [updateUserData]);
+  }, [logout, updateUserData]);
 
   const hasChanges =
     name.trim() !== (user?.name || "").trim() ||
-    email.trim().toLowerCase() !== (user?.email || "").trim().toLowerCase();
+    email.trim() !== (user?.email || "").trim();
 
   const handleSaveChanges = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,20 +125,29 @@ function Profile() {
         email: trimmedEmail,
       });
 
+      hasEditedRef.current = false;
       updateUserData?.(updated);
       setName(updated.name);
       setEmail(updated.email);
       setSuccessMessage("Informações atualizadas com sucesso!");
 
-      setTimeout(() => {
+      if (successTimeoutRef.current) {
+        clearTimeout(successTimeoutRef.current);
+      }
+      successTimeoutRef.current = setTimeout(() => {
         setSuccessMessage(null);
       }, 4000);
-    } catch (error: any) {
-      const serverMessage =
-        error?.response?.data?.message ||
-        (error instanceof Error ? error.message : "Erro ao atualizar perfil.");
+    } catch (error: unknown) {
+      if (isAxiosError(error) && error.response?.status === 401) {
+        logout();
+        return;
+      }
+      if (isAxiosError(error) && error.response?.status === 409) {
+        setErrorMessage("Este e-mail já está em uso por outra conta.");
+        return;
+      }
       setErrorMessage(
-        Array.isArray(serverMessage) ? serverMessage.join(", ") : serverMessage
+        extractApiErrorMessage(error, "Erro ao atualizar perfil.")
       );
     } finally {
       setIsSaving(false);
@@ -128,12 +162,13 @@ function Profile() {
       await deleteProfile();
       logout();
       navigate("/login");
-    } catch (error: any) {
-      const serverMessage =
-        error?.response?.data?.message ||
-        (error instanceof Error ? error.message : "Erro ao excluir conta.");
+    } catch (error: unknown) {
+      if (isAxiosError(error) && error.response?.status === 401) {
+        logout();
+        return;
+      }
       setDeleteErrorMessage(
-        Array.isArray(serverMessage) ? serverMessage.join(", ") : serverMessage
+        extractApiErrorMessage(error, "Erro ao excluir conta.")
       );
       setIsDeleting(false);
     }
@@ -177,7 +212,10 @@ function Profile() {
               id="profile-name"
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                hasEditedRef.current = true;
+                setName(e.target.value);
+              }}
               placeholder="Seu nome completo"
               disabled={isLoading || isSaving}
               className="mt-1.5 h-11 rounded-xl border-transparent bg-surface-container/40 px-3 text-sm font-medium focus-visible:bg-transparent"
@@ -195,7 +233,10 @@ function Profile() {
               id="profile-email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                hasEditedRef.current = true;
+                setEmail(e.target.value);
+              }}
               placeholder="seu.email@exemplo.com"
               disabled={isLoading || isSaving}
               className="mt-1.5 h-11 rounded-xl border-transparent bg-surface-container/40 px-3 text-sm font-medium focus-visible:bg-transparent"

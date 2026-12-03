@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { AuthContextData } from '@/types/auth';
 import type { User } from '@/types/auth';
 import { getProfile, loginRequest, registerRequest } from '@/api/auth';
@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     try {
       const { accessToken } = await loginRequest(email, password);
       localStorage.setItem('@TCC:token', accessToken);
@@ -50,36 +50,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null);
       throw error;
     }
-  };
+  }, []);
 
-  const register = async (name: string, email: string, password: string) => {
+  const register = useCallback(async (name: string, email: string, password: string) => {
     await registerRequest(name, email, password);
     await login(email, password);
-  };
+  }, [login]);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     localStorage.removeItem('@TCC:token');
     setUser(null);
     localStorage.removeItem('@TCC:user');
-  };
+  }, []);
 
-  const updateUserData = (updated: User) => {
+  const updateUserData = useCallback((updated: User) => {
     setUser(updated);
     localStorage.setItem('@TCC:user', JSON.stringify(updated));
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      user,
+      loading,
+      isAuthenticated: user !== null,
+      login,
+      register,
+      logout,
+      updateUserData,
+    }),
+    [user, loading, login, register, logout, updateUserData],
+  );
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        loading,
-        isAuthenticated: user !== null,
-        login,
-        register,
-        logout,
-        updateUserData,
-      }}
-    >
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );
