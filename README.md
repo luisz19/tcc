@@ -1,24 +1,38 @@
-# PH Manager (TCC)
+# Arquitetura de Sistemas de Informação Integrada para a Gestão Operacional de Fotógrafos Autônomos
 
-Aplicação web para **gestão operacional e financeira de fotógrafos e estúdios de fotografia**.
+## Sobre o projeto
 
-O sistema centraliza o fluxo de trabalho de fotografia em um único lugar, permitindo:
-- **Autenticação e Perfil:** cadastro e login de usuários com autenticação via JWT.
-- **Clientes:** cadastro, consulta e gerenciamento de informações de contato de clientes.
-- **Pacotes de Serviços:** definição de pacotes fotográficos com descrição e preço base.
-- **Projetos e Ensaios:** acompanhamento de eventos e ensaios fotográficos (`event` e `photo_session`) com controle de status (`pending`, `confirmed`, `in_progress`, `completed`, `canceled`), local, datas e valor acordado.
-- **Financeiro:** registro de receitas (`income`) e despesas (`expense`), com controle de status de pagamento (`pending`, `paid`, `canceled`) e vínculo opcional a projetos.
-- **Dashboard:** visão consolidada de resumo financeiro mensal, projetos ativos/próximos e total de clientes.
+Este repositório contém a implementação de uma Prova de Conceito desenvolvida como parte do TCC em Sistemas de Informação.
 
----
+A pesquisa foi conduzida com base na abordagem metodológica Design Science Research, que orienta a construção e a avaliação de artefatos destinados a responder a problemas identificados em determinado contexto
+
+A partir de pesquisas bibliográficas, análise dos processos administrativos e financeiros relacionados à atividade do fotógrafo autônomo, levantamento de necessidades por meio de uma Persona e análise de soluções existentes no mercado, foi desenvolvido um Modelo de Referência de Gestão e Tecnologia (MRGT) voltado à organização desses processos.
+
+## Objetivos da Prova de Conceito
+
+A PoC foi desenvolvida para demonstrar a viabilidade técnica de materialização das diretrizes estabelecidas pelo MRGT.
+
+Por meio de uma implementação funcional, buscou-se demonstrar como os domínios e relacionamentos definidos no MRGT puderam ser representados em uma solução tecnológica, permitindo observar a aplicação prática de seus requisitos.
+
+## Funcionalidades implementadas
+
+A implementação contempla os seguintes módulos:
+- Autenticação: gerenciamento do acesso do usuário à aplicação.
+- Clientes: cadastro, consulta, atualização e exclusão de informações dos clientes.
+
+- Projetos: organização dos trabalhos fotográficos e acompanhamento de suas situações.
+
+- Pacotes: cadastro e gerenciamento dos pacotes de serviços, com possibilidade de associação aos projetos.
+
+- Financeiro: registro e organização de receitas e despesas vinculadas aos projetos.
+
+- Dashboard: apresentação de informações consolidadas sobre as atividades administrativas e financeiras.
 
 ## Stack Tecnológica
 
 - **Backend (`backend/`):** NestJS 11, TypeScript, TypeORM, PostgreSQL 16, Passport + JWT, Joi e `class-validator`.
 - **Frontend (`frontend/`):** React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router DOM, React Hook Form + Zod e Axios.
 - **Infraestrutura:** Docker, Docker Compose e Nginx (para servir o frontend em produção).
-
----
 
 ## Pré-requisitos
 
@@ -28,8 +42,6 @@ O sistema centraliza o fluxo de trabalho de fotografia em um único lugar, permi
 ### Para rodar localmente (sem Docker no backend/frontend)
 - [Node.js](https://nodejs.org/) v22+ e npm
 - [PostgreSQL](https://www.postgresql.org/) 16 (ou Docker apenas para subir o banco de dados)
-
----
 
 ## Configuração e Inicialização
 
@@ -175,8 +187,6 @@ Você pode usar um PostgreSQL local ou subir apenas o serviço do banco via Dock
 - `npm run build` — Verifica tipos (`tsc -b`) e gera build de produção
 - `npm run preview` — Pré-visualiza o build de produção localmente
 - `npm run lint` — Executa ESLint
-
----
 
 ## Estrutura do Repositório
 
