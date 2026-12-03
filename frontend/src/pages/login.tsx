@@ -125,10 +125,6 @@ function Login({ onRegister }: LoginProps) {
 						{errors.password && <p className="text-xs text-error">{errors.password.message}</p>}
 					</div>
 
-					<div className="flex justify-end -mt-0.5">
-						<a className="rounded-sm text-xs font-semibold leading-5 text-primary outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary/25" href="#forgot-password">Esqueci minha senha</a>
-					</div>
-
 					{errorMessage && (
 						<Alert variant="destructive" className="border-error/25 bg-error-container text-on-error-container">
 							<AlertDescription>{errorMessage}</AlertDescription>
