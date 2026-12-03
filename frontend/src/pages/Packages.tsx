@@ -6,7 +6,6 @@ import {
   Pencil,
   Plus,
   Trash2,
-  UserRound,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -23,7 +22,6 @@ import {
 } from "@/components/ui/dialog";
 import { getPackages, deletePackage } from "@/api/package";
 import type { Package } from "@/types/packages";
-import { useAuth } from "@/context/AuthContext";
 import "../App.css";
 
 interface PackagesProps {
@@ -39,7 +37,6 @@ function formatPrice(price: number | string) {
 }
 
 function Packages({ onCreatePackage, onEditPackage }: PackagesProps) {
-  const { logout } = useAuth();
   const [packages, setPackages] = useState<Package[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
