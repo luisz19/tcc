@@ -134,20 +134,6 @@ function Packages({ onCreatePackage, onEditPackage }: PackagesProps) {
 
   return (
     <main className="min-h-screen bg-surface text-on-surface">
-      <header className="sticky top-0 z-20 border-b border-surface-container bg-surface/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-          <h1 className="text-xl font-semibold leading-7">Pacotes</h1>
-          <button
-            className="grid size-10 place-items-center rounded-full bg-primary text-on-primary transition-colors hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-            type="button"
-            onClick={logout}
-            aria-label="Sair da conta"
-            title="Sair da conta"
-          >
-            <UserRound className="size-[18px]" aria-hidden="true" />
-          </button>
-        </div>
-      </header>
 
       <section className="mx-auto w-full max-w-4xl px-5 pb-28 pt-6 sm:px-8 sm:pt-8">
         <div className="mb-6 flex items-end justify-between gap-4">

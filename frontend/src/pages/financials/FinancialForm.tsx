@@ -157,9 +157,6 @@ function FinancialForm({ financial, onCancel, onSaved }: FinancialFormProps) {
             <ArrowLeft aria-hidden="true" />
           </Button>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-label text-primary">
-              Aperture Operations
-            </p>
             <h1 className="text-lg font-semibold">
               {isEditing ? "Editar lançamento" : "Novo lançamento"}
             </h1>

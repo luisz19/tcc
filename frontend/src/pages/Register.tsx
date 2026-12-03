@@ -111,9 +111,6 @@ function Register({ onLogin }: RegisterProps) {
         </div>
 
         <header className="mb-8 text-center">
-          <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] leading-4 text-primary">
-            Aperture Operations
-          </p>
           <h1
             id="register-title"
             className="text-2xl font-semibold leading-8 text-on-surface sm:text-[32px] sm:leading-10"

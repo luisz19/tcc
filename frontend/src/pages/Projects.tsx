@@ -155,9 +155,6 @@ function Projects({
       <section className="mx-auto w-full max-w-2xl px-5 pb-28 pt-6 sm:px-8 sm:pt-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-label text-primary">
-              Aperture Operations
-            </p>
             <h2 className="text-2xl font-semibold leading-8 text-on-surface">
               Seus projetos
             </h2>

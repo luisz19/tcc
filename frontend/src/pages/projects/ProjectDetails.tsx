@@ -240,9 +240,6 @@ function ProjectDetails() {
             <ArrowLeft aria-hidden="true" />
           </Button>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-label text-primary">
-              Aperture Operations
-            </p>
             <h1 className="text-lg font-semibold">Detalhes do projeto</h1>
           </div>
         </div>
