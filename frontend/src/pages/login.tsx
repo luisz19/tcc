@@ -30,7 +30,7 @@ function Login({ onRegister }: LoginProps) {
 	const [errorMessage, setErrorMessage] = useState('')
 	const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginFormData>({
 		resolver: zodResolver(loginSchema),
-		defaultValues: { email: 'john123123@example.com', password: 'Password123!' },
+		defaultValues: { email: 'luis@mail.com', password: 'Senha1!' },
 	})
 
 	if (loading) {

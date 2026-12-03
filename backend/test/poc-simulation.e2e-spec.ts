@@ -1,7 +1,6 @@
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { TestSetup } from './utils/test-setup';
-import { PersonType } from '../src/clients/model/clients.model';
 import { ProjectStatus, ProjectType } from '../src/project/model/project.model';
 import {
   FinancialStatus,
@@ -62,7 +61,6 @@ describe('Simulação de uso da PoC (e2e)', () => {
       phone: '11987654321',
       email: 'mariana.alcantara@example.com',
       address: 'Av. das Acácias, 150 - Jardins, São Paulo/SP',
-      personType: PersonType.INDIVIDUAL,
     };
 
     const clientResponse = await request(server)
@@ -76,7 +74,6 @@ describe('Simulação de uso da PoC (e2e)', () => {
     expect(clientResponse.body.phone).toBe(clientPayload.phone);
     expect(clientResponse.body.email).toBe(clientPayload.email);
     expect(clientResponse.body.address).toBe(clientPayload.address);
-    expect(clientResponse.body.personType).toBe(PersonType.INDIVIDUAL);
 
     const clientId = clientResponse.body.id as string;
 

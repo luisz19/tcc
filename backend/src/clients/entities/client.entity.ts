@@ -9,7 +9,6 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { PersonType } from '../model/clients.model';
 
 @Entity()
 export class Client {
@@ -53,15 +52,6 @@ export class Client {
     nullable: true,
   })
   address: string;
-
-  @Column({
-    type: 'enum',
-    enum: PersonType,
-    default: PersonType.INDIVIDUAL,
-    nullable: true,
-    name: 'person_type',
-  })
-  personType: PersonType;
 
   @CreateDateColumn()
   createdAt: Date;

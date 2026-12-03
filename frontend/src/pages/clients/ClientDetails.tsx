@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import {
   ArrowLeft,
-  Building2,
   CalendarDays,
   Edit3,
   LoaderCircle,
@@ -180,11 +179,6 @@ function ClientDetails() {
                     <h2 className="truncate text-xl font-semibold">
                       {client.name}
                     </h2>
-                    <p className="mt-1 text-sm text-on-surface-variant">
-                      {client.personType === "company"
-                        ? "Pessoa jurídica"
-                        : "Pessoa física"}
-                    </p>
                   </div>
                 </div>
               </CardContent>
@@ -230,22 +224,6 @@ function ClientDetails() {
                       </p>
                       <p className="mt-1">
                         {client.address || "Não informado"}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Building2
-                      className="mt-0.5 size-4 text-primary"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="text-xs text-on-surface-variant">
-                        Tipo de cadastro
-                      </p>
-                      <p className="mt-1">
-                        {client.personType === "company"
-                          ? "Pessoa jurídica"
-                          : "Pessoa física"}
                       </p>
                     </div>
                   </div>

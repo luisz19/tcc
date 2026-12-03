@@ -1,5 +1,4 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { PersonType } from '../model/clients.model';
+import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateClientDto {
   userId: string;
@@ -19,11 +18,4 @@ export class CreateClientDto {
   @IsOptional()
   @IsString()
   address?: string;
-
-  @IsOptional()
-  @IsString({
-    each: true,
-  })
-  @IsEnum(PersonType)
-  personType?: PersonType;
 }

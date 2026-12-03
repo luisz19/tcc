@@ -70,7 +70,6 @@ describe('Package (e2e)', () => {
         phone: '11987654321',
         email: `${name.toLowerCase().replace(/\s+/g, '.')}@example.com`,
         address: 'Rua das Flores, 123',
-        personType: 'individual',
       })
       .expect(201);
 
