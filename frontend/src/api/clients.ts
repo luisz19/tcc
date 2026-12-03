@@ -7,7 +7,6 @@ export interface ClientPayload {
 	phone: string;
 	email?: string;
 	address?: string;
-	personType?: string;
 }
 
 export async function getClients(): Promise<Client[]> {

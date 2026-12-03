@@ -53,7 +53,6 @@ describe('Financial (e2e)', () => {
         phone: '11987654321',
         email: `${name.toLowerCase().replace(/\s+/g, '.')}@example.com`,
         address: 'Rua de Teste, 100',
-        personType: 'individual',
       })
       .expect(201);
 

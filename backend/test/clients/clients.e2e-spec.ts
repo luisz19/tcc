@@ -1,7 +1,6 @@
 import request from 'supertest';
 import { AppModule } from '../../src/app.module';
 import { TestSetup } from '../utils/test-setup';
-import { PersonType } from '../../src/clients/model/clients.model';
 
 describe('Clients (e2e)', () => {
   let testSetup: TestSetup;
@@ -49,7 +48,6 @@ describe('Clients (e2e)', () => {
       phone: '11987654321',
       email: `cliente.${clientSequence}@example.com`,
       address: 'Rua das Palmeiras, 100',
-      personType: PersonType.INDIVIDUAL,
       ...overrides,
     };
 
@@ -93,7 +91,7 @@ describe('Clients (e2e)', () => {
   // Cenário 1: Cadastro de cliente (Prioritário)
   // ===========================================================================
   describe('Cenário 1: Cadastro de cliente', () => {
-    it('cadastra cliente PF com dados válidos e confirma persistência', async () => {
+    it('cadastra cliente com dados válidos e confirma persistência', async () => {
       const token = await authenticate();
 
       const payload = {
@@ -101,7 +99,6 @@ describe('Clients (e2e)', () => {
         phone: '11987654321',
         email: 'carlos.silva@example.com',
         address: 'Av. Paulista, 1000',
-        personType: PersonType.INDIVIDUAL,
       };
 
       const response = await request(testSetup.app.getHttpServer())
@@ -115,7 +112,6 @@ describe('Clients (e2e)', () => {
       expect(response.body.phone).toBe(payload.phone);
       expect(response.body.email).toBe(payload.email);
       expect(response.body.address).toBe(payload.address);
-      expect(response.body.personType).toBe(PersonType.INDIVIDUAL);
       expect(response.body).toHaveProperty('userId');
 
       // Confirmação de persistência via GET /clients/:id
@@ -126,34 +122,6 @@ describe('Clients (e2e)', () => {
 
       expect(getResponse.body.id).toBe(response.body.id);
       expect(getResponse.body.name).toBe(payload.name);
-      expect(getResponse.body.personType).toBe(PersonType.INDIVIDUAL);
-    });
-
-    it('cadastra cliente PJ persistindo personType como company', async () => {
-      const token = await authenticate();
-
-      const payload = {
-        name: 'Agência Criativa Ltda',
-        phone: '11912345678',
-        email: 'contato@agenciacriativa.com',
-        address: 'Rua do Comércio, 500',
-        personType: PersonType.COMPANY,
-      };
-
-      const response = await request(testSetup.app.getHttpServer())
-        .post('/clients')
-        .set('Authorization', `Bearer ${token}`)
-        .send(payload)
-        .expect(201);
-
-      expect(response.body.personType).toBe(PersonType.COMPANY);
-
-      const getResponse = await request(testSetup.app.getHttpServer())
-        .get(`/clients/${response.body.id}`)
-        .set('Authorization', `Bearer ${token}`)
-        .expect(200);
-
-      expect(getResponse.body.personType).toBe(PersonType.COMPANY);
     });
 
     it('rejeita cadastro de cliente com nome duplicado para o mesmo usuário com 409 Conflict', async () => {
@@ -269,7 +237,6 @@ describe('Clients (e2e)', () => {
         phone: '11966665555',
         email: 'juliana@example.com',
         address: 'Rua Central, 50',
-        personType: PersonType.INDIVIDUAL,
       });
 
       const response = await request(testSetup.app.getHttpServer())
@@ -282,7 +249,6 @@ describe('Clients (e2e)', () => {
       expect(response.body.phone).toBe(payload.phone);
       expect(response.body.email).toBe(payload.email);
       expect(response.body.address).toBe(payload.address);
-      expect(response.body.personType).toBe(payload.personType);
     });
 
     it('retorna 404 para cliente inexistente com UUID válido', async () => {
@@ -316,7 +282,6 @@ describe('Clients (e2e)', () => {
         phone: '11911112222',
         email: 'original@example.com',
         address: 'Endereço Antigo',
-        personType: PersonType.INDIVIDUAL,
       });
 
       // Atualiza apenas phone e address
@@ -334,7 +299,6 @@ describe('Clients (e2e)', () => {
       // Campos não enviados devem permanecer intactos
       expect(patchResponse.body.name).toBe('Nome Original');
       expect(patchResponse.body.email).toBe('original@example.com');
-      expect(patchResponse.body.personType).toBe(PersonType.INDIVIDUAL);
 
       // Confirma persistência via GET /clients/:id
       const getResponse = await request(testSetup.app.getHttpServer())
@@ -447,31 +411,6 @@ describe('Clients (e2e)', () => {
   // Cenário 7: Dados em formato inválido
   // ===========================================================================
   describe('Cenário 7: Rejeição de dados com formato inválido', () => {
-    it('rejeita personType com valor fora do enum no cadastro com 400', async () => {
-      const token = await authenticate();
-
-      await request(testSetup.app.getHttpServer())
-        .post('/clients')
-        .set('Authorization', `Bearer ${token}`)
-        .send({
-          name: 'Cliente Tipo Inválido',
-          phone: '11987654321',
-          personType: 'tipo_inexistente',
-        })
-        .expect(400);
-    });
-
-    it('rejeita personType inválido na atualização via PATCH com 400', async () => {
-      const token = await authenticate();
-      const { id: clientId } = await createClient(token);
-
-      await request(testSetup.app.getHttpServer())
-        .patch(`/clients/${clientId}`)
-        .set('Authorization', `Bearer ${token}`)
-        .send({ personType: 'outro_tipo' })
-        .expect(400);
-    });
-
     it('rejeita name não string no cadastro com 400', async () => {
       const token = await authenticate();
 

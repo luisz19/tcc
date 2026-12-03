@@ -54,7 +54,6 @@ describe('Projects (e2e)', () => {
         phone: '11987654321',
         email: `${clientName.toLowerCase().replaceAll(' ', '.')}@example.com`,
         address: '123 Test Street',
-        personType: 'individual',
       })
       .expect(201);
 

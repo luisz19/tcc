@@ -25,7 +25,6 @@ Authorization: Bearer {{accessToken}}
 {
     "name": "Teste 23",
     "email": "testee@example.com",
-    "personType": "individual",
     "phone": "1234567890",
     "address": "123 Test St, Test City, Test State, 12345"
 }

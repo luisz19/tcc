@@ -17,7 +17,7 @@ interface LoginProps {
 
 const loginSchema = z.object({
 	email: z.string().trim().email('Informe um e-mail válido.'),
-	password: z.string().min(8, 'A senha deve ter pelo menos 8 caracteres.'),
+	password: z.string().min(6, 'A senha deve ter pelo menos 6 caracteres.'),
 })
 
 type LoginFormData = z.infer<typeof loginSchema>
@@ -30,7 +30,7 @@ function Login({ onRegister }: LoginProps) {
 	const [errorMessage, setErrorMessage] = useState('')
 	const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginFormData>({
 		resolver: zodResolver(loginSchema),
-		defaultValues: { email: 'john123123@example.com', password: 'Password123!' },
+		defaultValues: { email: 'luis@mail.com', password: 'Senha1!' },
 	})
 
 	if (loading) {
@@ -123,10 +123,6 @@ function Login({ onRegister }: LoginProps) {
 							</button>
 						</div>
 						{errors.password && <p className="text-xs text-error">{errors.password.message}</p>}
-					</div>
-
-					<div className="flex justify-end -mt-0.5">
-						<a className="rounded-sm text-xs font-semibold leading-5 text-primary outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary/25" href="#forgot-password">Esqueci minha senha</a>
 					</div>
 
 					{errorMessage && (

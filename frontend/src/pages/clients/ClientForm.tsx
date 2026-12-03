@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { isAxiosError } from 'axios'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowLeft, Building2, LoaderCircle, Mail, MapPin, Phone, UserRound } from 'lucide-react'
+import { ArrowLeft, LoaderCircle, Mail, MapPin, Phone, UserRound } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { createClient, updateClient, type ClientPayload } from '@/api/clients'
-import { PersonType, type Client } from '@/types/clients'
+import type { Client } from '@/types/clients'
 import '../../App.css'
 
 interface ClientFormProps {
@@ -23,7 +23,6 @@ const clientSchema = z.object({
 	phone: z.string().trim().min(1, 'Informe o telefone.'),
 	email: z.string().trim().email('Informe um e-mail válido.').or(z.literal('')),
 	address: z.string().trim(),
-	personType: z.enum(PersonType).default(PersonType.INDIVIDUAL).and(z.string().trim().min(1, 'Informe o tipo de cliente.')),
 })
 
 type ClientFormData = z.infer<typeof clientSchema>
@@ -40,7 +39,6 @@ function ClientForm({ client, onCancel, onSaved }: ClientFormProps) {
 			phone: client?.phone ?? '',
 			email: client?.email ?? '',
 			address: client?.address ?? '',
-			personType: client?.personType ?? PersonType.INDIVIDUAL,
 		},
 	})
 
@@ -52,7 +50,6 @@ async function onSubmit(data: ClientFormData) {
 			phone: data.phone,
 			email: data.email || undefined,
 			address: data.address || undefined,
-			personType: data.personType,
 		}
 
 		try {
@@ -121,17 +118,6 @@ async function onSubmit(data: ClientFormData) {
 						<div className="relative">
 							<MapPin className="pointer-events-none absolute left-3 top-1/2 z-10 size-[17px] -translate-y-1/2 text-outline" aria-hidden="true" />
 							<Input className="h-12 rounded-md border-outline-variant bg-surface-container-lowest pl-10 text-sm text-on-surface placeholder:text-outline focus-visible:border-primary focus-visible:ring-primary/15" id="client-address" placeholder="Rua, número, cidade e estado" {...register('address')} />
-						</div>
-					</div>
-
-					<div className="grid gap-2">
-						<Label htmlFor="client-person-type">Tipo de cliente <span className="text-xs font-normal normal-case text-on-surface-variant">(opcional)</span></Label>
-						<div className="relative">
-							<Building2 className="pointer-events-none absolute left-3 top-1/2 z-10 size-[17px] -translate-y-1/2 text-outline" aria-hidden="true" />
-							<select className="h-12 w-full appearance-none rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-4 text-sm text-on-surface outline-none focus:border-primary focus:ring-3 focus:ring-primary/15" id="client-person-type" {...register('personType')}>
-								<option value="individual">Pessoa física</option>
-								<option value="company">Pessoa jurídica</option>
-							</select>
 						</div>
 					</div>
 
