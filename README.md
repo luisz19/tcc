@@ -1,5 +1,20 @@
 # Arquitetura de Sistemas de Informação Integrada para a Gestão Operacional de Fotógrafos Autônomos
 
+## Sumário
+
+- [Sobre o projeto](#sobre-o-projeto)
+- [Objetivos da Prova de Conceito](#objetivos-da-prova-de-conceito)
+- [Funcionalidades implementadas](#funcionalidades-implementadas)
+- [Stack Tecnológica](#stack-tecnológica)
+- [Pré-requisitos](#pré-requisitos)
+  - [Para rodar com Docker](#para-rodar-com-docker-recomendado)
+  - [Para rodar localmente](#para-rodar-localmente-sem-docker-no-backendfrontend)
+- [Configuração e Inicialização](#configuração-e-inicialização)
+  - [Subir tudo com Docker Compose](#opção-1-subir-tudo-com-docker-compose-recomendado)
+  - [Rodar localmente](#opção-2-rodar-localmente-modo-desenvolvimento)
+- [Scripts Úteis](#scripts-úteis)
+- [Estrutura do Repositório](#estrutura-do-repositório)
+
 ## Sobre o projeto
 
 Este repositório contém a implementação de uma Prova de Conceito desenvolvida como parte do TCC em Sistemas de Informação.
