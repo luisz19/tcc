@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   IdCard,
+  LogOut,
   Save,
   Trash2,
 } from "lucide-react";
@@ -269,6 +270,19 @@ function Profile() {
           </Button>
         </form>
       </Card>
+
+      <Button
+        type="button"
+        variant="outline"
+        onClick={() => {
+          logout();
+          navigate("/login");
+        }}
+        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-surface-container bg-surface-container-lowest text-sm font-semibold text-on-surface shadow-xs hover:bg-surface-container/50 active:scale-[0.99] cursor-pointer"
+      >
+        <LogOut className="size-4" />
+        Sair da Conta
+      </Button>
 
       <div className="mt-4 rounded-2xl border border-red-200/60 bg-red-50/60 p-5 dark:border-red-900/40 dark:bg-red-950/20">
         <div className="flex items-center gap-2 text-red-700 dark:text-red-400">
